@@ -1,0 +1,114 @@
+body {
+    margin:0; font-family:Poppins,sans-serif; color:white; height:100vh; overflow:hidden; position:relative;
+}
+
+body::before {
+    content:""; position:fixed; inset:0;
+    background:url('https://sulanginaja.com/wp-content/uploads/2023/09/Sulanginaja.webp') center/cover no-repeat;
+    filter:blur(10px) brightness(0.45); z-index:-1;
+}
+
+.back-btn {
+    position:fixed; top:20px; left:20px; width:45px; height:45px; font-size:23px;
+    color:white; background:rgba(0,0,0,0.4); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    backdrop-filter:blur(6px); transition:.25s;
+}
+.back-btn:hover { transform:scale(1.1); }
+.back-btn:active { transform:scale(0.92); }
+
+.container {
+    height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+}
+
+.title { font-size:42px; margin-bottom:30px; }
+
+input[type=radio] { display:none; }
+
+.slider { width:400px; height:540px; position:relative; perspective:1200px; }
+
+.card {
+    position:absolute; top:0; left:50%;
+    width:300px; height:500px;
+    background:rgba(255,255,255,0.06); border-radius:22px;
+    backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+    text-align:center; opacity:0;
+    transform:translateX(-50%) scale(0.7) rotateY(0deg);
+    transition:0.5s ease, transform 0.5s ease, filter 0.5s ease;
+    cursor:pointer; z-index:1;
+}
+
+.card img { width:100%; height:78%; object-fit:cover; border-top-left-radius:22px; border-top-right-radius:22px; }
+.card h2 { margin:12px 0 2px; }
+.price { font-size:18px; opacity:0.9; }
+
+/* Active Card */
+#s1:checked ~ .slider .card:nth-child(1),
+#s2:checked ~ .slider .card:nth-child(2),
+#s3:checked ~ .slider .card:nth-child(3),
+#s4:checked ~ .slider .card:nth-child(4),
+#s5:checked ~ .slider .card:nth-child(5),
+#s6:checked ~ .slider .card:nth-child(6),
+#s7:checked ~ .slider .card:nth-child(7),
+#s8:checked ~ .slider .card:nth-child(8),
+#s9:checked ~ .slider .card:nth-child(9) {
+    opacity:1;
+    transform:translateX(-50%) scale(1) rotateY(0deg);
+    z-index:2;
+}
+
+/* Previous Card (Left) */
+#s1:checked ~ .slider .card:nth-child(9),
+#s2:checked ~ .slider .card:nth-child(1),
+#s3:checked ~ .slider .card:nth-child(2),
+#s4:checked ~ .slider .card:nth-child(3),
+#s5:checked ~ .slider .card:nth-child(4),
+#s6:checked ~ .slider .card:nth-child(5),
+#s7:checked ~ .slider .card:nth-child(6),
+#s8:checked ~ .slider .card:nth-child(7),
+#s9:checked ~ .slider .card:nth-child(8) {
+    opacity:0.6;
+    transform:translateX(-220px) scale(0.8) rotateY(20deg);
+    filter:brightness(0.6);
+    z-index:1;
+}
+
+/* Next Card (Right) */
+#s1:checked ~ .slider .card:nth-child(2),
+#s2:checked ~ .slider .card:nth-child(3),
+#s3:checked ~ .slider .card:nth-child(4),
+#s4:checked ~ .slider .card:nth-child(5),
+#s5:checked ~ .slider .card:nth-child(6),
+#s6:checked ~ .slider .card:nth-child(7),
+#s7:checked ~ .slider .card:nth-child(8),
+#s8:checked ~ .slider .card:nth-child(9),
+#s9:checked ~ .slider .card:nth-child(1) {
+    opacity:0.6;
+    transform:translateX(220px) scale(0.8) rotateY(-20deg);
+    filter:brightness(0.6);
+    z-index:1;
+}
+
+/* Navigation Arrows */
+.nav label {
+    position:absolute; top:50%; transform:translateY(-50%);
+    font-size:40px; color:white;
+    cursor:pointer; background:rgba(0,0,0,0.3); padding:10px; border-radius:50%;
+    transition:.25s; z-index:3; user-select:none;
+}
+.nav label:hover { background:rgba(0,0,0,0.5); }
+.nav .prev { left:-60px; }
+.nav .next { right:-60px; }
+
+/* Show only relevant arrows per slide */
+.nav label { display:none; }
+#s1:checked ~ .slider #prev1,#s1:checked ~ .slider #next1,
+#s2:checked ~ .slider #prev2,#s2:checked ~ .slider #next2,
+#s3:checked ~ .slider #prev3,#s3:checked ~ .slider #next3,
+#s4:checked ~ .slider #prev4,#s4:checked ~ .slider #next4,
+#s5:checked ~ .slider #prev5,#s5:checked ~ .slider #next5,
+#s6:checked ~ .slider #prev6,#s6:checked ~ .slider #next6,
+#s7:checked ~ .slider #prev7,#s7:checked ~ .slider #next7,
+#s8:checked ~ .slider #prev8,#s8:checked ~ .slider #next8,
+#s9:checked ~ .slider #prev9,#s9:checked ~ .slider #next9 { display:block; }
